@@ -1,0 +1,527 @@
+[gd_scene format=3 uid="uid://ulja55bg14yj"]
+
+[ext_resource type="Script" uid="uid://c5umfnis5ykcg" path="res://main.gd" id="1_main"]
+[ext_resource type="Shader" uid="uid://cakm5tmer7p5k" path="res://rounded_corners.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" uid="uid://djt8cogqqjlde" path="res://assets/icons/play.svg" id="3_h2yge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xm2m"]
+shader = ExtResource("2_shader")
+shader_parameter/corner_radius = 16.0
+shader_parameter/rect_size = Vector2(450, 450)
+
+[node name="Main" type="Control" unique_id=1812258946]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_main")
+
+[node name="Background" type="Panel" parent="." unique_id=167739694]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuScreen" type="CenterContainer" parent="." unique_id=326186050]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="MenuScreen" unique_id=1639892618]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="MenuScreen/VBox" unique_id=1233102412]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.960784, 0.831373, 1)
+theme_override_font_sizes/font_size = 48
+text = "SOUND MEMORY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MenuScreen/VBox" unique_id=2001295017]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.615686, 0.647059, 0.807843, 1)
+theme_override_font_sizes/font_size = 16
+text = "音で合わせる神経衰弱ゲーム"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="MenuScreen/VBox" unique_id=980661249]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="DifficultyLabel" type="Label" parent="MenuScreen/VBox" unique_id=963917408]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "難易度"
+horizontal_alignment = 1
+
+[node name="DifficultyValueLabel" type="Label" parent="MenuScreen/VBox" unique_id=963917409]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.960784, 0.831373, 1)
+theme_override_font_sizes/font_size = 18
+text = "普通 (12枚 / 6ペア)"
+horizontal_alignment = 1
+
+[node name="DifficultySlider" type="HSlider" parent="MenuScreen/VBox" unique_id=1469232472]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 4.0
+value = 2.0
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Spacer2" type="Control" parent="MenuScreen/VBox" unique_id=1012861248]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="StartBtn" type="Button" parent="MenuScreen/VBox" unique_id=350255481]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "一人で遊ぶ"
+
+[node name="OptionsBtn" type="Button" parent="MenuScreen/VBox" unique_id=1880962460]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "オプション"
+
+[node name="GameScreen" type="MarginContainer" parent="." unique_id=1075819880]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="GameScreen" unique_id=1377585794]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="GameScreen/VBox" unique_id=842857145]
+layout_mode = 2
+
+[node name="MenuBtn" type="Button" parent="GameScreen/VBox/Header" unique_id=507075390]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 35)
+layout_mode = 2
+text = "← スタート画面に戻る"
+
+[node name="Spacer" type="Control" parent="GameScreen/VBox/Header" unique_id=1465673619]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatsContainer" type="HBoxContainer" parent="GameScreen/VBox/Header" unique_id=56404355]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TurnsPanel" type="PanelContainer" parent="GameScreen/VBox/Header/StatsContainer" unique_id=1405905028]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="TurnsLabel" type="Label" parent="GameScreen/VBox/Header/StatsContainer/TurnsPanel" unique_id=1377666607]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ターン数: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PairsPanel" type="PanelContainer" parent="GameScreen/VBox/Header/StatsContainer" unique_id=1068350912]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+
+[node name="PairsLabel" type="Label" parent="GameScreen/VBox/Header/StatsContainer/PairsPanel" unique_id=1748215565]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ペア数: 0 / 8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer2" type="Control" parent="GameScreen/VBox/Header" unique_id=1447746503]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RestartBtn" type="Button" parent="GameScreen/VBox/Header" unique_id=209310584]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 35)
+layout_mode = 2
+text = "最初から"
+
+[node name="GridWrapper" type="MarginContainer" parent="GameScreen/VBox" unique_id=1799126121]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 40
+
+[node name="Aspect" type="AspectRatioContainer" parent="GameScreen/VBox/GridWrapper" unique_id=712179453]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+ratio = 1.778
+
+[node name="CardGridScroll" type="ScrollContainer" parent="GameScreen/VBox/GridWrapper/Aspect" unique_id=1234567890]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CardGrid" type="GridContainer" parent="GameScreen/VBox/GridWrapper/Aspect/CardGridScroll" unique_id=1055130659]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="VictoryScreen" type="ColorRect" parent="." unique_id=647911647]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0156863, 0.109804, 0.85)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VictoryScreen" unique_id=1028123456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Center" type="CenterContainer" parent="VictoryScreen/ScrollContainer" unique_id=1027996666]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="VictoryScreen/ScrollContainer/Center" unique_id=533508816]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VictoryPanel" type="PanelContainer" parent="VictoryScreen/ScrollContainer/Center/VBox" unique_id=331575325]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel" unique_id=978453484]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleContainer" type="VBoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox" unique_id=28805028]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="VictoryTitle" type="Label" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/TitleContainer" unique_id=696597336]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.960784, 0.831373, 1)
+theme_override_font_sizes/font_size = 36
+text = "CONGRATULATIONS!"
+horizontal_alignment = 1
+
+[node name="VictorySubTitle" type="Label" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/TitleContainer" unique_id=987163821]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="VictorySplit" type="HBoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox" unique_id=892348234]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="LeftPanel" type="VBoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit" unique_id=384918239]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VictoryStats" type="Label" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit/LeftPanel" unique_id=778828291]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "1位: プレイヤー1"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit" unique_id=184918349]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit" unique_id=384918340]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VictoryImage" type="TextureRect" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit/RightPanel" unique_id=1849184920]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SongInfoContainer" type="VBoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit/RightPanel" unique_id=1716098053]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="VictorySongLabel" type="Label" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit/RightPanel/SongInfoContainer" unique_id=1292017565]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 12
+text = "最も長く聴いた曲："
+horizontal_alignment = 1
+
+[node name="VictoryStatsSong" type="LinkButton" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit/RightPanel/SongInfoContainer" unique_id=1848184929]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "クリックでyoutubeを開く"
+theme_override_font_sizes/font_size = 30
+
+[node name="VictoryArtistLabel" type="Label" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryPanel/VBox/VictorySplit/RightPanel/SongInfoContainer" unique_id=1848182930]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "by Artist Name"
+horizontal_alignment = 1
+
+[node name="VictoryButtons" type="BoxContainer" parent="VictoryScreen/ScrollContainer/Center/VBox" unique_id=2006793700]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ShareBtn" type="Button" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryButtons" unique_id=1737920560]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "twitter(X)にシェア"
+
+[node name="ReplayBtn" type="Button" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryButtons" unique_id=428841039]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "もう一回遊ぶ"
+
+[node name="VictoryMenuBtn" type="Button" parent="VictoryScreen/ScrollContainer/Center/VBox/VictoryButtons" unique_id=1836919212]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "スタート画面に戻る"
+
+[node name="MatchDialog" type="ColorRect" parent="." unique_id=708975718]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0156863, 0.109804, 0.85)
+
+[node name="Center" type="CenterContainer" parent="MatchDialog" unique_id=1343419375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="MatchDialog/Center" unique_id=1233420664]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="DialogPanel" type="PanelContainer" parent="MatchDialog/Center/VBox" unique_id=1974630199]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MatchDialog/Center/VBox/DialogPanel" unique_id=255300899]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="DialogImage" type="TextureRect" parent="MatchDialog/Center/VBox/DialogPanel/VBox" unique_id=1184817728]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_0xm2m")
+custom_minimum_size = Vector2(500, 281)
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextMargin" type="MarginContainer" parent="MatchDialog/Center/VBox/DialogPanel/VBox" unique_id=555666777]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="ImageContainer" type="VBoxContainer" parent="MatchDialog/Center/VBox/DialogPanel/VBox/TextMargin" unique_id=1207842077]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="MatchDialog/Center/VBox/DialogPanel/VBox/TextMargin/ImageContainer" unique_id=1279868382]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "クリックでyoutubeを開く"
+
+[node name="DialogArtistLabel" type="Label" parent="MatchDialog/Center/VBox/DialogPanel/VBox/TextMargin/ImageContainer" unique_id=1982738273]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "by Artist Name"
+horizontal_alignment = 1
+
+[node name="DialogCloseBtn" type="Button" parent="MatchDialog/Center/VBox" unique_id=651851251]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "CONTINUE"
+
+[node name="OptionsScreen" type="CenterContainer" parent="." unique_id=458459228]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsPanel" type="PanelContainer" parent="OptionsScreen" unique_id=1743158304]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="OptionsScreen/OptionsPanel" unique_id=1256888449]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="OptionsTitle" type="Label" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1629895217]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.960784, 0.831373, 1)
+theme_override_font_sizes/font_size = 28
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1155858259]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="VolumeLabel" type="Label" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1645413144]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "VOLUME (音量)"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1519061450]
+layout_mode = 2
+alignment = 1
+
+[node name="VolumeSampleBtn" type="Button" parent="OptionsScreen/OptionsPanel/VBox/HBoxContainer" unique_id=212851569]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+icon = ExtResource("3_h2yge")
+
+[node name="VolumeSlider" type="HSlider" parent="OptionsScreen/OptionsPanel/VBox/HBoxContainer" unique_id=504688905]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SpacerResolution" type="Control" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1719165470]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="ResolutionLabel" type="Label" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1993038357]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "RESOLUTION (画面解像度)"
+horizontal_alignment = 1
+
+[node name="ResolutionBtn" type="OptionButton" parent="OptionsScreen/OptionsPanel/VBox" unique_id=734075042]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 35)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Spacer2" type="Control" parent="OptionsScreen/OptionsPanel/VBox" unique_id=1652262845]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="OptionsBackBtn" type="Button" parent="OptionsScreen/OptionsPanel/VBox" unique_id=297989368]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "戻る"
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="." unique_id=2075910984]
+unique_name_in_owner = true
