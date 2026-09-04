@@ -40,6 +40,7 @@ var game_data: Dictionary = {}
 
 var current_board_cards: Array = []
 var reconnect_overlay: ColorRect = null
+var active_toast_node: PanelContainer = null
 
 # Global style references for programmatic UI updates
 var btn_normal: StyleBoxFlat
@@ -2569,10 +2570,14 @@ func _on_online_room_status_changed(new_status: String):
 		if is_multiplayer_mode and not (%GameScreen.visible and not %VictoryScreen.visible):
 			go_to_lobby()
 
-func _on_online_game_started(online_grid_size: int, cards: Array, _start_turn_order: Array, _first_turn_idx: int):
+func _on_online_game_started(online_grid_size: int, cards: Array, start_turn_order: Array, first_turn_idx: int):
 	# If already initialized and playing this board, avoid double reinitialization
 	if is_multiplayer_mode and %GameScreen.visible and (lobby_screen == null or not lobby_screen.visible) and current_board_cards == cards:
 		return
+		
+	if start_turn_order.size() > 0:
+		OnlineManager.turn_order = start_turn_order
+		OnlineManager.current_turn_index = first_turn_idx
 		
 	is_multiplayer_mode = true
 	grid_size = online_grid_size
@@ -2599,6 +2604,7 @@ func _on_online_game_started(online_grid_size: int, cards: Array, _start_turn_or
 	song_listening_durations.clear()
 	pinned_card = null
 	player_pinned_cards.clear()
+	_last_notified_turn_player_id = ""
 	
 	%TurnsPanel.visible = false
 	%RestartBtn.visible = false
@@ -2614,7 +2620,12 @@ func _on_online_game_started(online_grid_size: int, cards: Array, _start_turn_or
 	create_board_cards(cards)
 	reset_turn_timer()
 	
-	_show_turn_notification("", true)
+	var first_turn_pid = ""
+	if first_turn_idx >= 0 and first_turn_idx < start_turn_order.size():
+		first_turn_pid = start_turn_order[first_turn_idx]
+	_show_turn_notification(first_turn_pid, true)
+
+var _last_notified_turn_player_id: String = ""
 
 func _show_turn_notification(turn_player_id: String = "", is_game_start: bool = false):
 	if not is_multiplayer_mode:
@@ -2622,7 +2633,12 @@ func _show_turn_notification(turn_player_id: String = "", is_game_start: bool = 
 	if turn_player_id == "":
 		turn_player_id = OnlineManager.get_current_turn_player_id()
 		
-	if OnlineManager.is_my_turn():
+	if not is_game_start and turn_player_id != "" and turn_player_id == _last_notified_turn_player_id:
+		return
+	_last_notified_turn_player_id = turn_player_id
+
+	var is_turn_mine = (turn_player_id == OnlineManager.my_session_id) if turn_player_id != "" else OnlineManager.is_my_turn()
+	if is_turn_mine:
 		if is_game_start:
 			show_toast_notification("ゲーム開始！ あなたの手番から始まります")
 		else:
@@ -2633,8 +2649,6 @@ func _show_turn_notification(turn_player_id: String = "", is_game_start: bool = 
 			p_name = OnlineManager.players[turn_player_id].get("name", "Player")
 		if is_game_start:
 			show_toast_notification("ゲーム開始！ " + p_name + " さんの手番から始まります")
-		else:
-			show_toast_notification(p_name + " さんの手番です")
 
 func _on_online_card_flipped(card_idx: int):
 	_on_online_card_flipped_action(card_idx)
@@ -2903,10 +2917,15 @@ func stop_turn_timer():
 	is_timer_active = false
 
 func show_toast_notification(text: String, duration: float = 3.0):
+	if is_instance_valid(active_toast_node):
+		active_toast_node.queue_free()
+		active_toast_node = null
+		
 	if has_node("/root/SFX"):
 		get_node("/root/SFX").play_warning()
 		
 	var toast = PanelContainer.new()
+	active_toast_node = toast
 	toast.custom_minimum_size = Vector2(250, 50)
 	toast.layout_mode = 1
 	toast.modulate.a = 0.0
@@ -2956,7 +2975,12 @@ func show_toast_notification(text: String, duration: float = 3.0):
 	tween.tween_property(toast, "modulate:a", 1.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(duration)
 	tween.tween_property(toast, "modulate:a", 0.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	tween.tween_callback(toast.queue_free)
+	tween.tween_callback(func():
+		if is_instance_valid(toast):
+			if active_toast_node == toast:
+				active_toast_node = null
+			toast.queue_free()
+	)
 
 func _process(delta):
 	if not is_multiplayer_mode or not is_timer_active:

@@ -559,7 +559,6 @@ func send_game_start(grid_size: int, cards: Array, start_turn_order: Array, firs
 	}))
 	room_status_changed.emit(ROOM_STATUS_PLAYING)
 	game_started.emit(grid_size, cards, turn_order, current_turn_index)
-	turn_changed.emit(first_turn_player_id)
 	player_list_updated.emit()
 
 func send_room_status(new_status: String):
@@ -735,7 +734,6 @@ func _on_match_state(p_match_state: NakamaRTAPI.MatchData):
 				room_status = new_status
 				if parsed.has("game_start_data") and not parsed["game_start_data"].is_empty():
 					current_game_start_data = parsed["game_start_data"]
-				room_status_changed.emit(new_status)
 				if new_status == ROOM_STATUS_PLAYING and not current_game_start_data.is_empty():
 					var g_sz = int(current_game_start_data.get("grid_size", 4))
 					var g_cards = current_game_start_data.get("cards", [])
@@ -745,9 +743,11 @@ func _on_match_state(p_match_state: NakamaRTAPI.MatchData):
 					current_turn_index = g_first
 					for pid in players:
 						scores[pid] = 0
+					room_status_changed.emit(new_status)
 					game_started.emit(g_sz, g_cards, turn_order, current_turn_index)
-					turn_changed.emit(get_current_turn_player_id())
 					player_list_updated.emit()
+				else:
+					room_status_changed.emit(new_status)
 			return
 
 		OP_ROOM_DISSOLVED:
@@ -783,7 +783,6 @@ func _on_match_state(p_match_state: NakamaRTAPI.MatchData):
 					for pid in players:
 						scores[pid] = 0
 					game_started.emit(g_sz, g_cards, turn_order, current_turn_index)
-					turn_changed.emit(get_current_turn_player_id())
 					player_list_updated.emit()
 				var synced_players = parsed.get("players", {})
 				for pid in synced_players:
@@ -874,7 +873,6 @@ func _on_match_state(p_match_state: NakamaRTAPI.MatchData):
 				print("Client received OP_GAME_START!")
 				room_status = parsed.get("status", ROOM_STATUS_PLAYING)
 				current_game_start_data = parsed
-				room_status_changed.emit(room_status)
 				var grid_size = int(parsed.get("grid_size", 4))
 				var cards = parsed.get("cards", [])
 				turn_order = parsed.get("turn_order", [])
@@ -892,8 +890,8 @@ func _on_match_state(p_match_state: NakamaRTAPI.MatchData):
 				for pid in players:
 					scores[pid] = 0
 					
+				room_status_changed.emit(room_status)
 				game_started.emit(grid_size, cards, turn_order, current_turn_index)
-				turn_changed.emit(get_current_turn_player_id())
 				player_list_updated.emit()
 
 		OP_CARD_FLIP:
