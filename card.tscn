@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://dpfjo0h1lohlu"]
+
+[ext_resource type="Script" uid="uid://d3231dyuud7bt" path="res://card.gd" id="1_card"]
+
+[node name="Card" type="Control" unique_id=2143432502]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 160.0
+offset_bottom = 90.0
+pivot_offset = Vector2(80, 45)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_card")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=850492250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=272883863]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel" unique_id=1158904203]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicIcon" type="TextureRect" parent="MarginContainer/Panel" unique_id=987654321]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Thumbnail" type="TextureRect" parent="MarginContainer/Panel" unique_id=398725826]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Equalizer" type="Control" parent="MarginContainer/Panel" unique_id=1126719277]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Bar1" type="ColorRect" parent="MarginContainer/Panel/Equalizer" unique_id=1688854628]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -16.0
+offset_top = -20.0
+offset_right = -10.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0, 0.9, 1, 1)
+
+[node name="Bar2" type="ColorRect" parent="MarginContainer/Panel/Equalizer" unique_id=97939507]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -3.0
+offset_top = -20.0
+offset_right = 3.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.9, 0, 1, 1)
+
+[node name="Bar3" type="ColorRect" parent="MarginContainer/Panel/Equalizer" unique_id=2137943396]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0, 0.9, 1, 1)
+
+[node name="BorderPanel" type="Panel" parent="MarginContainer/Panel" unique_id=1069552879]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1378377960]
+unique_name_in_owner = true

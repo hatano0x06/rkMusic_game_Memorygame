@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dkpfttep155on"]
+
+[ext_resource type="Texture2D" uid="uid://dqh236hrpwhw6" path="res://assets/sounds/0SJalyudNvM/0SJalyudNvM.jpg" id="1_7bh1k"]
+[ext_resource type="Shader" uid="uid://cakm5tmer7p5k" path="res://rounded_corners.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bc74f4pi2km1l" path="res://assets/sounds/09Eyy4EKeCQ/09Eyy4EKeCQ.jpg" id="3_mdh0l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_test"]
+shader = ExtResource("1_shader")
+shader_parameter/corner_radius = 19.69200093537
+shader_parameter/rect_size = Vector2(450, 450)
+
+[node name="TestShader" type="Control" unique_id=1574454939]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1270215424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=427399274]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="VBoxOriginal" type="VBoxContainer" parent="HBox" unique_id=783506811]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBox/VBoxOriginal" unique_id=1714145424]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Original (Square)"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBox/VBoxOriginal" unique_id=1782126683]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("1_7bh1k")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxShader" type="VBoxContainer" parent="HBox" unique_id=1794254475]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBox/VBoxShader" unique_id=1382973217]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.96, 0.83, 1)
+text = "Shader Applied (Radius: 32px)"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBox/VBoxShader" unique_id=130636677]
+material = SubResource("ShaderMaterial_test")
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("3_mdh0l")
+expand_mode = 1
+stretch_mode = 5
